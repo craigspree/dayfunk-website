@@ -2,14 +2,16 @@
 
 Operational reference for the DayFunk and Camp DayFunk web properties. Covers DNS, redirects, hosting, and Search Console. Update this file when infrastructure changes.
 
+> **Changed June 8, 2026:** campdayfunk.com is now its own site, served by the `camp-dayfunk-website` Pages project from the `craigspree/camp-dayfunk-website` repo. It no longer redirects to dayfunk.com. The campdayfunk.com DNS, redirect and Search Console details below describe the setup before that date. Do not restore them. The `/game` redirect is still active.
+
 ## Domains
 
 | Domain | Role | Registrar | DNS |
 |--------|------|-----------|-----|
 | `dayfunk.com` | Canonical site | (verify in Cloudflare) | Cloudflare |
 | `www.dayfunk.com` | Redirects to apex | — | Cloudflare |
-| `campdayfunk.com` | Legacy / redirects to dayfunk.com | (verify in Cloudflare) | Cloudflare |
-| `www.campdayfunk.com` | Redirects to dayfunk.com | — | Cloudflare |
+| `campdayfunk.com` | Camp DayFunk site (separate repo) | (verify in Cloudflare) | Cloudflare |
+| `www.campdayfunk.com` | Camp DayFunk site (separate repo) | — | Cloudflare |
 
 Both zones are managed in Cloudflare under the same account.
 
@@ -22,7 +24,7 @@ The site is a single-page static HTML/CSS build with no build step. Source lives
 - Deploy trigger: push to `main` branch on GitHub
 - No CI checks, no build command, no environment variables required
 
-Custom domains attached to the Pages project: `dayfunk.com` and `www.dayfunk.com` only. The campdayfunk domains are NOT attached as Pages custom domains. They are handled exclusively by redirect rules in the campdayfunk.com Cloudflare zone (see Redirects below). Adding them to Pages custom domains will break the redirects, because Pages will intercept the request before the redirect rule fires.
+Custom domains attached to the Pages project: `dayfunk.com` and `www.dayfunk.com` only. The campdayfunk domains belong to the `camp-dayfunk-website` Pages project.
 
 ## DNS records
 
