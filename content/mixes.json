@@ -1,6 +1,30 @@
 {
   "live": [
     {
+      "artist": "Tony Fuel",
+      "date": "2026-12-20",
+      "soundcloud": 2465459391,
+      "minutes": 61
+    },
+    {
+      "artist": "Dan Hack",
+      "date": "2026-12-20",
+      "soundcloud": 2465459382,
+      "minutes": 59
+    },
+    {
+      "artist": "Paul Knox",
+      "date": "2026-12-20",
+      "soundcloud": 2465459394,
+      "minutes": 64
+    },
+    {
+      "artist": "Nick Gunz",
+      "date": "2026-12-20",
+      "soundcloud": 2465459385,
+      "minutes": 58
+    },
+    {
       "artist": "Mike “Hitman” Wilson",
       "date": "2026-11-22",
       "soundcloud": 2465454348,
