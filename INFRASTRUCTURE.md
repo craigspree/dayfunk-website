@@ -17,7 +17,7 @@ Both zones are managed in Cloudflare under the same account.
 
 ## Hosting
 
-The site is plain static HTML, CSS and JavaScript with no build step. Pages are drawn in the browser from the lists in `content/`. Source lives in GitHub at `craigspree/dayfunk-website` and deploys automatically to Cloudflare Pages on every commit to `main`.
+The site is plain static HTML, CSS and JavaScript with no build step. Pages are drawn from the lists in `content/`: first by a Pages Function (`functions/_middleware.js`), so crawlers can read them, with the browser as the fallback. On the free plan Functions share 100,000 requests a day; keep Settings > Runtime on "Fail open" so the plain pages are served past that. Source lives in GitHub at `craigspree/dayfunk-website` and deploys automatically to Cloudflare Pages on every commit to `main`.
 
 - Pages project name: `dayfunk-website`
 - Production URL: `dayfunk-website.pages.dev`
