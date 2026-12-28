@@ -1,0 +1,695 @@
+[
+ {
+  "date": "2023-07-16",
+  "name": "The first DayFunk",
+  "support": [
+   "Chuck Love",
+   "Nick Gunz",
+   "Brownie",
+   "Monte Hilleman",
+   "Nate Laurence",
+   "Jake Encinas",
+   "Corey Valentine"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": []
+ },
+ {
+  "date": "2023-08-06",
+  "name": "Eddie Amador",
+  "support": [
+   "Nick Gunz",
+   "Bryan Gerrard",
+   "Mama Sauce",
+   "DJ Alli D"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Eddie Amador"
+  ]
+ },
+ {
+  "date": "2023-09-17",
+  "name": "Joe Smooth",
+  "support": [
+   "Nick Gunz",
+   "4FT",
+   "Brownie"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Joe Smooth"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2023-10-15",
+  "name": "Rees Urban",
+  "from": "Dance Mania, IHR, Underground Construction",
+  "support": [
+   "DJ Turnstyle",
+   "Nick Gunz",
+   "Miss Elaine Eos",
+   "Nato"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Rees Urban"
+  ],
+  "selfie": true,
+  "square": true,
+  "photoAlt": "Rees Urban playing at DayFunk"
+ },
+ {
+  "date": "2023-11-12",
+  "name": "Hatiras",
+  "from": "Spacedisco Records, Toronto",
+  "support": [
+   "Jeff Swiff",
+   "Dirty McKenzie",
+   "Nick Gunz",
+   "Vlad Hurduc"
+  ],
+  "venue": "Eat Street Crossing",
+  "note": "Nick Gunz’s birthday.",
+  "guests": [
+   "Hatiras"
+  ]
+ },
+ {
+  "date": "2023-12-17",
+  "name": "J Paul Getto",
+  "from": "Fogbank Records, Boston",
+  "support": [
+   "J Matthews",
+   "Sassy G",
+   "Pet Sounds",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "J Paul Getto"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2024-01-21",
+  "name": "Doc Link",
+  "from": "Chicago",
+  "support": [
+   "Girl E",
+   "EKS",
+   "Abel",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Doc Link"
+  ],
+  "selfie": true,
+  "square": true
+ },
+ {
+  "date": "2024-02-25",
+  "name": "Karl Almaria",
+  "from": "Brunchlox, Chicago",
+  "support": [
+   "Brownie",
+   "BunnyMob",
+   "Jaive",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Karl Almaria"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2024-03-10",
+  "name": "DJ Mes",
+  "from": "Guesthouse, Oakland",
+  "support": [
+   "MPLS House",
+   "Michelle Muse",
+   "M. Goalen",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "DJ Mes"
+  ],
+  "selfie": true,
+  "square": true
+ },
+ {
+  "date": "2024-04-14",
+  "name": "Colette",
+  "from": "Candy Talk, Los Angeles",
+  "support": [
+   "Jake Encinas",
+   "DJ TNA",
+   "Bpmslide",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Colette"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2024-05-19",
+  "name": "DJ Dan",
+  "from": "InStereo, Los Angeles",
+  "support": [
+   "Dory Kahalé",
+   "QJ",
+   "Tink",
+   "Bryan Gerrard",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "DJ Dan"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2024-06-23",
+  "name": "Jonn Hawley",
+  "from": "Soul Fuel, Milwaukee",
+  "support": [
+   "Ben Clear",
+   "Bobby Kahn",
+   "Dazy Haze",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Jonn Hawley"
+  ],
+  "selfie": true,
+  "square": true
+ },
+ {
+  "date": "2024-07-14",
+  "name": "Ron Carroll",
+  "from": "Minister of Sound, Chicago",
+  "support": [
+   "Nate Laurence",
+   "Web of Deception",
+   "DJ SDC",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "note": "One year of DayFunk.",
+  "guests": [
+   "Ron Carroll"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2024-08-25",
+  "name": "Lego",
+  "from": "Poontin Muzik, Chicago",
+  "support": [
+   "Jeff Kash",
+   "Brownie",
+   "Ronnie Ramirez",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Lego"
+  ]
+ },
+ {
+  "date": "2024-09-22",
+  "name": "Johnny Fiasco",
+  "from": "Chicago",
+  "support": [
+   "Jameen",
+   "DJ Numolos",
+   "Chris Bravos",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Johnny Fiasco"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2024-10-27",
+  "name": "DJ Mes & Mazi",
+  "support": [
+   "E-Tones",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "DJ Mes",
+   "Mazi"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2024-11",
+  "name": "DJ Abilities",
+  "support": [],
+  "venue": "",
+  "guests": [
+   "DJ Abilities"
+  ],
+  "selfie": true,
+  "noFlyer": true
+ },
+ {
+  "date": "2024-12-15",
+  "name": "Records Only",
+  "support": [
+   "DJ Focus",
+   "Dory Kahalé",
+   "The Excavators",
+   "Lustyr",
+   "Haute Carl",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [],
+  "note": "All vinyl sets."
+ },
+ {
+  "date": "2025-01-12",
+  "name": "CZR",
+  "from": "Texture Recordings, Subliminal, Defected, Chicago",
+  "support": [
+   "DJ Alli D",
+   "EKS",
+   "D.Untethered",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "CZR"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2025-02-09",
+  "name": "Stacy Kidd",
+  "from": "House 4 Life, Chicago",
+  "support": [
+   "Abel",
+   "Dana Kazuko",
+   "Jax",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Stacy Kidd"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2025-03-23",
+  "name": "Mike Winston",
+  "support": [
+   "DJ TNA",
+   "Ray Callahan",
+   "Vlad Hurduc",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Mike Winston"
+  ],
+  "selfie": true,
+  "square": true
+ },
+ {
+  "date": "2025-04-13",
+  "name": "Mike Nervous",
+  "from": "Nervous Records, New York",
+  "support": [
+   "DJ Felix",
+   "Rulo",
+   "Jocko 69",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Mike Nervous"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2025-05-18",
+  "name": "Halo Varga",
+  "support": [
+   "Lex Rodriguez",
+   "Phriz Da Beats",
+   "Dazy Haze",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Halo Varga"
+  ],
+  "selfie": true,
+  "square": true
+ },
+ {
+  "date": "2025-06-22",
+  "name": "Hatiras",
+  "from": "Spacedisco Records, Toronto",
+  "support": [
+   "Dory Kahalé",
+   "Nick Gunz",
+   "Faux Paul",
+   "Tronskie"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Hatiras"
+  ],
+  "selfie": true,
+  "square": true
+ },
+ {
+  "date": "2025-07-13",
+  "name": "Charles Feelgood",
+  "from": "Los Angeles",
+  "support": [
+   "Quicktastic",
+   "Brownie",
+   "Dean Frisby",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "note": "Two years of DayFunk.",
+  "guests": [
+   "Charles Feelgood"
+  ],
+  "selfie": true,
+  "square": true
+ },
+ {
+  "date": "2025-08-17",
+  "name": "Fortune",
+  "from": "Apart, Chicago",
+  "support": [
+   "Jeff Kash",
+   "DJ Add",
+   "Noë",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Fortune"
+  ],
+  "selfie": true,
+  "square": true
+ },
+ {
+  "date": "2025-09-21",
+  "name": "Colette",
+  "from": "Candy Talk, Los Angeles",
+  "support": [
+   "Jeff Hunter",
+   "Sassy G",
+   "Rob Riehm",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Colette"
+  ]
+ },
+ {
+  "date": "2025-10-26",
+  "name": "Wayne Williams",
+  "from": "Chosen Few DJs, Chicago and LA",
+  "support": [
+   "Monte Hilleman",
+   "Nate Laurence",
+   "Nick Gunz",
+   "Dev"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Wayne Williams"
+  ],
+  "selfie": true,
+  "square": true
+ },
+ {
+  "date": "2025-11-16",
+  "name": "DJ Slugo",
+  "from": "Dance Mania, Chicago",
+  "support": [
+   "Nick Gunz",
+   "Dory Kahalé",
+   "Ben Clear",
+   "Disco Demon"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "DJ Slugo"
+  ],
+  "selfie": true,
+  "square": true
+ },
+ {
+  "date": "2025-12-14",
+  "name": "DJ Mes & Mazi",
+  "support": [
+   "EKS",
+   "Nick Gunz",
+   "J Matthews",
+   "Chris Bravos",
+   "DJ Nucleus"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "DJ Mes",
+   "Mazi"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2026-01-25",
+  "name": "Kelly Reverb",
+  "from": "Lone Star Records, Dallas",
+  "support": [
+   "Cameron Windsor",
+   "Nate Laurence",
+   "EKS",
+   "Nick Gunz"
+  ],
+  "venue": "Green Room",
+  "guests": [
+   "Kelly Reverb"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2026-02-22",
+  "name": "Tyree Cooper",
+  "from": "Chicago Vinyl Records, Chicago",
+  "support": [
+   "Jen Symmetry",
+   "Nick Gunz",
+   "Hellyes",
+   "Mental Floss"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Tyree Cooper"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2026-03-22",
+  "name": "Gene Hunt",
+  "from": "Rush Hour, Skyline Recordings, Chicago",
+  "support": [
+   "Abel",
+   "Pet Sounds",
+   "Tronskie",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Gene Hunt"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2026-04-12",
+  "name": "Ben Annand",
+  "from": "Tropical, Moontribe, Eugene, OR",
+  "support": [
+   "M. Goalen",
+   "Jaive",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Ben Annand"
+  ],
+  "ratio": 0.8,
+  "selfie": true
+ },
+ {
+  "date": "2026-05-17",
+  "name": "Lori Branch",
+  "from": "Chicago",
+  "support": [
+   "Noel Jean",
+   "Harry Duran",
+   "Vlad Hurduc",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Lori Branch"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2026-06-14",
+  "name": "Colette",
+  "from": "Candy Talk",
+  "support": [
+   "Brownie",
+   "Bunny Mob",
+   "ANKH",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Colette"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2026-07-26",
+  "name": "Pete Moss",
+  "from": "Ovum, Philadelphia",
+  "support": [
+   "Nick Gunz",
+   "EKS",
+   "Paul Knox"
+  ],
+  "venue": "Eat Street Crossing",
+  "note": "Three years of DayFunk, on the hottest day of the year.",
+  "guests": [
+   "Pete Moss"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2026-08-23",
+  "name": "Eddie Leader",
+  "from": "Hudd Traxx, Ibiza and UK",
+  "support": [
+   "Jeff Kash",
+   "Rulo",
+   "Nick Gunz",
+   "Tricky Miki"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Eddie Leader"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2026-09-19",
+  "popup": true,
+  "name": "DayFunk Pop-Up",
+  "support": [
+   "Brownie",
+   "Girl E",
+   "TNA",
+   "Nate Laurence",
+   "Ralph Laurenn",
+   "EKS"
+  ],
+  "venue": "Uptown Vibes",
+  "guests": []
+ },
+ {
+  "date": "2026-09-27",
+  "name": "Gettoblaster",
+  "support": [
+   "EKS",
+   "J Matthews",
+   "Larry Peace",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Gettoblaster"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2026-10-25",
+  "name": "Lego",
+  "from": "Poontin Muzik, Chicago",
+  "support": [
+   "Noel Jean",
+   "Michael Grey",
+   "Matt Esse",
+   "Nick Gunz"
+  ],
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Lego"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2026-11-22",
+  "name": "Mike “Hitman” Wilson",
+  "from": "Hot Mix 5, B96 Mixmasters, Aurora, IL",
+  "support": [
+   "Nick Gunz",
+   "Bad Brass",
+   "Lenny Alfonzo",
+   "EKS"
+  ],
+  "venue": "Eat Street Crossing",
+  "note": "Nick Gunz’s birthday.",
+  "guests": [
+   "Mike “Hitman” Wilson"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2026-12-20",
+  "name": "Brett Johnson",
+  "from": "Classic Music Company, Might Be Magic, Austin",
+  "support": [
+   "Tony Fuel",
+   "Dan Hack",
+   "Paul Knox",
+   "Nick Gunz"
+  ],
+  "link": "https://www.facebook.com/events/2739961399752497",
+  "wide": true,
+  "venue": "Eat Street Crossing",
+  "note": "We donated 141 pounds of food collected that afternoon.",
+  "guests": [
+   "Brett Johnson"
+  ],
+  "selfie": true
+ },
+ {
+  "date": "2027-01-24",
+  "tba": true
+ }
+]

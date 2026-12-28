@@ -1,0 +1,67 @@
+{
+  "upcoming": null,
+  "ways": [
+    {
+      "name": "Outreach",
+      "text": "We collect what our neighbors need and get it to them.",
+      "join": "Bring something to the party."
+    },
+    {
+      "name": "Fundraisers",
+      "text": "We raise money for organizations already doing the work.",
+      "join": "Give what you can."
+    },
+    {
+      "name": "Broadcasts",
+      "text": "Our DJs play live online for a cause.",
+      "join": "Tune in and share it."
+    }
+  ],
+  "needed": [
+    "Coffee",
+    "Crackers",
+    "Dry pasta",
+    "Cereal",
+    "Canned meat",
+    "Chicken bouillon",
+    "Coconut milk",
+    "Tomato paste",
+    "Curry paste or powder",
+    "Dish soap",
+    "Laundry pods"
+  ],
+  "past": [
+    {
+      "date": "2026-12-20",
+      "title": "Winter food drive",
+      "text": "You brought non-perishables to the party with Brett Johnson. We donated them the next day.",
+      "total": "141 pounds of food",
+      "image": "/img/flyers/food-drive.jpg",
+      "kind": [
+        "Outreach"
+      ],
+      "short": "Winter food drive, December 2026: 141 pounds of food"
+    },
+    {
+      "date": "2026-01-25",
+      "title": "Calvary Food Shelf",
+      "text": "Pizza Lucé pledged 20% of every delivery ordered to the party. The money was for the food shelf, not for DayFunk.",
+      "image": "/img/people/luce.jpg",
+      "kind": [
+        "Fundraisers"
+      ],
+      "short": "Calvary Food Shelf with Pizza Lucé, January 2026"
+    },
+    {
+      "date": "2026-01-11",
+      "title": "Immigrant Law Center of Minnesota",
+      "text": "A legal fee fundraiser and live house music broadcast with Dory Kahalé, Girl E, Nick Gunz, Jake Encinas, Bunny Mob and EKS.",
+      "image": "/img/people/ilcm-1.jpg",
+      "kind": [
+        "Broadcasts",
+        "Fundraisers"
+      ],
+      "short": "Six DJs for the Immigrant Law Center of Minnesota, January 2026"
+    }
+  ]
+}

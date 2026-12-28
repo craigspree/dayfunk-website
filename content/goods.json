@@ -1,0 +1,105 @@
+[
+ {
+  "name": "Mint beanie",
+  "image": "mint",
+  "type": "Beanies",
+  "home": "Beanies"
+ },
+ {
+  "name": "Gold beanie",
+  "image": "yellow",
+  "type": "Beanies"
+ },
+ {
+  "name": "Navy beanie",
+  "image": "navy",
+  "type": "Beanies"
+ },
+ {
+  "name": "Yellow beanie",
+  "image": "mustard",
+  "type": "Beanies"
+ },
+ {
+  "name": "Olive beanie",
+  "image": "olive",
+  "type": "Beanies"
+ },
+ {
+  "name": "Blue tee",
+  "image": "tee-blue",
+  "type": "Shirts and tanks",
+  "home": "Tees"
+ },
+ {
+  "name": "Yellow tee",
+  "image": "tee-yellow",
+  "type": "Shirts and tanks"
+ },
+ {
+  "name": "Grey tee",
+  "image": "tee-grey",
+  "type": "Shirts and tanks"
+ },
+ {
+  "name": "House Maintenance tee",
+  "image": "house-maintenance",
+  "type": "Shirts and tanks"
+ },
+ {
+  "name": "Halftone sun tee",
+  "image": "halftone-sun",
+  "type": "Shirts and tanks",
+  "artwork": true
+ },
+ {
+  "name": "Green tank",
+  "image": "tank-1",
+  "type": "Shirts and tanks",
+  "photo": true
+ },
+ {
+  "name": "Teal tank",
+  "image": "tank-2",
+  "type": "Shirts and tanks",
+  "photo": true
+ },
+ {
+  "name": "Gold tank",
+  "image": "tank-3",
+  "type": "Shirts and tanks",
+  "photo": true
+ },
+ {
+  "name": "Snowman sweatshirt",
+  "image": "snowman",
+  "type": "Shirts and tanks",
+  "artwork": true
+ },
+ {
+  "name": "Holiday sweater",
+  "image": "sweater",
+  "type": "Shirts and tanks",
+  "home": "Holiday sweater"
+ },
+ {
+  "name": "Social Club cap",
+  "image": "cap",
+  "type": "Accessories",
+  "home": "Social Club cap"
+ },
+ {
+  "name": "DayFunk earrings",
+  "image": "earrings",
+  "type": "Accessories",
+  "photo": true
+ },
+ {
+  "name": "DayFunk zipper pull",
+  "image": "zipper",
+  "type": "DayFunk People",
+  "photo": true,
+  "beneficiary": "Immigrant Law Center of Minnesota",
+  "contribution": "Given for donations of $10 or more, January 2026."
+ }
+]

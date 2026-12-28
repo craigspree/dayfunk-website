@@ -17,7 +17,7 @@ Both zones are managed in Cloudflare under the same account.
 
 ## Hosting
 
-The site is a single-page static HTML/CSS build with no build step. Source lives in GitHub at `craigspree/dayfunk-website` and deploys automatically to Cloudflare Pages on every commit to `main`.
+The site is plain static HTML, CSS and JavaScript with no build step. Pages are drawn in the browser from the lists in `content/`. Source lives in GitHub at `craigspree/dayfunk-website` and deploys automatically to Cloudflare Pages on every commit to `main`.
 
 - Pages project name: `dayfunk-website`
 - Production URL: `dayfunk-website.pages.dev`
@@ -96,7 +96,7 @@ If Search Console flags any of the following for dayfunk.com URLs, investigate:
 
 ## Structured data
 
-The homepage includes JSON-LD for Event and MusicGroup schema. Search Console's Events enhancement report should show valid items detected. When events are added or removed from the lineup in `index.html`, re-verify the Events report after the next crawl.
+The homepage includes JSON-LD for MusicGroup, plus an Event built by `site.js` from `content/events.json` once a party has a lineup. Search Console's Events enhancement report should show valid items detected. When events are added or removed in `content/events.json`, re-verify the Events report after the next crawl.
 
 ## History of canonical issue (resolved May 2026)
 
