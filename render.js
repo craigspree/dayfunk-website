@@ -4,8 +4,15 @@
 export default (ALL, MIX, ARTISTS, RAFFLE, PEOPLE, GOODS) => {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const memo = f => { const m = new Map(); return k => { if (!m.has(k)) m.set(k, f(k)); return m.get(k); }; };
-const format = memo(o => new Intl.DateTimeFormat('en-US', JSON.parse(o)));
-const day = (iso, o) => format(JSON.stringify(o)).format(new Date(iso + 'T12:00:00'));
+/* Dates, names and the time zone are worked out by hand here. The browser's built-in tools for them (Intl, localeCompare)
+   take longer to start than Cloudflare's free plan allows for a whole page, so don't use them in this file. */
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const day = (iso, o) => { const [y, m, d] = iso.split('-').map(Number); return (o.weekday ? DAYS[new Date(Date.UTC(y, m-1, d)).getUTCDay()] + ', ' : '') + MONTHS[m-1] + (o.day ? ' ' + d : '') + (o.year ? (o.day ? ', ' : ' ') + y : ''); };
+const sortKey = memo(n => n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'!')); // accents off; punctuation sorts after a space and before numbers and letters
+const byName = (a, b) => { const x = sortKey(a), y = sortKey(b); return x < y ? -1 : x > y ? 1 : a < b ? -1 : a > b ? 1 : 0; };
+/* Hours Minneapolis is behind UTC at a given moment. US daylight saving time: second Sunday of March to first Sunday of November, changing at 2am. */
+const chicagoOffset = ms => { const y = new Date(ms).getUTCFullYear(), sunday = (month, nth) => 1 + (7 - new Date(Date.UTC(y, month, 1)).getUTCDay()) % 7 + 7 * (nth - 1); return ms >= Date.UTC(y, 2, sunday(2, 2), 8) && ms < Date.UTC(y, 10, sunday(10, 1), 7) ? -5 : -6; };
 const long = iso => iso.length === 7 ? month(iso) : day(iso, {month:'long', day:'numeric', year:'numeric'});
 const month = ym => day(ym + '-15', {month:'long', year:'numeric'});
 const INSTA = 'https://www.instagram.com/itsallhappeningrightnow';
@@ -21,8 +28,7 @@ const same = (a,b) => key(canon(a)) === key(canon(b));
 const slug = memo(n => canon(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
 const artist = n => `<a href="/artist/?name=${slug(n)}">${esc(canon(n))}</a>`;
 const everyone = [...new Map([...EVENTS.flatMap(e => [...e.guests, ...e.support]), ...MIX.live.map(m => m.artist), ...MIX.presents.flatMap(p => [p.artist, p.by])].map(n => [key(canon(n)), canon(n)])).values()];
-const chicago = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Chicago', year:'numeric', month:'2-digit', day:'2-digit'});
-const today = () => chicago.format(new Date());
+const today = () => { const now = Date.now(); return new Date(now + chicagoOffset(now) * 36e5).toISOString().slice(0,10); }; // today's date in Minneapolis
 const past = () => { const now = today(); return EVENTS.filter(e => e.date < now).reverse(); };
 const partyName = e => e.popup ? `Pop-up at ${e.venue}` : `${e.name} party`; // pop-ups are separate from the monthly Sunday
 const ratio = e => e.ratio || (e.date >= '2026-05-17' && !e.popup ? .8 : 1); // flyer width divided by height
@@ -49,7 +55,7 @@ const ways = examples => PEOPLE.ways.map(w => { const last = PEOPLE.past.find(p 
 const roster = () => {
   const guests = [...new Set([...EVENTS].reverse().flatMap(e => e.guests).map(canon))];
   const played = guests.map(n => { const a = ARTISTS.find(x => x.name === n), f = (a && a.from) || (EVENTS.findLast(e => e.guests.some(g => same(g,n)) && e.guests.length === 1) || {}).from || ''; return `<a href="/artist/?name=${slug(n)}"><b>${esc(n)}</b><span>${esc(f)}</span></a>`; }).join('');
-  const rest = everyone.filter(n => !guests.some(g => same(g,n))).sort((a,b) => a.localeCompare(b));
+  const rest = everyone.filter(n => !guests.some(g => same(g,n))).sort(byName);
   return {guests: played, locals: rest.map(n => `<a href="/artist/?name=${slug(n)}"><b>${esc(n)}</b>${MIX.live.some(m => same(m.artist,n)) ? '<span>Hear a set</span>' : ''}</a>`).join('')};
 };
 
@@ -74,7 +80,7 @@ const listen = d => {
 };
 /* Tells Google about the next monthly party. Built from events.json, so there is nothing to keep in step by hand. */
 const googleEvent = e => {
-  const off = new Intl.DateTimeFormat('en-US', {timeZone:'America/Chicago', timeZoneName:'longOffset'}).formatToParts(new Date(e.date + 'T18:00:00Z')).find(p => p.type === 'timeZoneName').value.replace('GMT','');
+  const off = chicagoOffset(Date.parse(e.date + 'T18:00:00Z')) === -5 ? '-05:00' : '-06:00';
   return JSON.stringify({'@context':'https://schema.org', '@type':'MusicEvent', name:`DayFunk featuring ${e.name}`, description:`Free daytime house music party at ${e.venue} in Minneapolis with ${list([...e.guests, ...e.support])}. All ages, no cover.`,
     image:`https://dayfunk.com${flyer(e.date)}`, url:e.link || 'https://dayfunk.com/', startDate:`${e.date}T14:00:00${off}`, endDate:`${e.date}T20:00:00${off}`, eventStatus:'https://schema.org/EventScheduled', eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode', isAccessibleForFree:true,
     location:{'@type':'Place', name:e.venue, address:{'@type':'PostalAddress', ...(e.venue === 'Eat Street Crossing' ? {streetAddress:'2819 Nicollet Ave', postalCode:'55408'} : {}), addressLocality:'Minneapolis', addressRegion:'MN', addressCountry:'US'}},
@@ -122,7 +128,7 @@ about() {
 },
 flyers(q) {
   const all = past().filter(e => !e.noFlyer), years = [...new Set(all.map(e => e.date.slice(0,4)))];
-  const people = [...new Set(all.flatMap(e => [...e.guests, ...e.support]).map(canon))].sort((a,b) => a.localeCompare(b)), a = q.get('artist') || '';
+  const people = [...new Set(all.flatMap(e => [...e.guests, ...e.support]).map(canon))].sort(byName), a = q.get('artist') || '';
   return {html: {
     'f-artist': '<option value="">Everyone</option>' + people.map(n => `<option value="${slug(n)}">${esc(n)}</option>`).join(''),
     'f-year': ['All', ...years].map(y => `<button data-fy="${y}">${y}</button>`).join(''),
