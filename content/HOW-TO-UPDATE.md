@@ -28,3 +28,5 @@ If a selfie is square, add `"square": true` to the party. The small copy should 
 The homepage shows only the goods that have a `"home"` name in `goods.json`. Keep it to four, one of each kind. Everything else lives on the Goods page.
 
 If you only have the design and not a photo of the item, add `"artwork": true`. Remove it when you swap in a photo.
+
+Picture addresses end in `?v=2`. If a picture is replaced but the old one keeps showing, raise that number everywhere in the site's files.

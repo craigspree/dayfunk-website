@@ -24,17 +24,17 @@ const today = () => new Intl.DateTimeFormat('en-CA', {timeZone:'America/Chicago'
 const past = () => EVENTS.filter(e => e.date < today()).reverse();
 const partyName = e => e.popup ? `Pop-up at ${e.venue}` : `${e.name} party`; // pop-ups are separate from the monthly Sunday
 const ratio = e => e.ratio || (e.date >= '2026-05-17' && !e.popup ? .8 : 1); // flyer width divided by height
-const flyer = (d, small) => `/img/${(eventOn(d) || {}).noFlyer ? 'selfies' : 'flyers'}/${small ? 's/' : ''}${d}.jpg`;
+const flyer = (d, small) => `/img/${(eventOn(d) || {}).noFlyer ? 'selfies' : 'flyers'}/${small ? 's/' : ''}${d}.jpg?v=2`;
 const shotAlt = e => e.photoAlt || `Selfie with ${list(e.guests)} at DayFunk`;
 const picture = e => e.noFlyer ? shotAlt(e) : `Flyer: ${e.name}`; // a party can be listed before its flyer turns up
 const list = a => a.length < 2 ? a.join('') : a.slice(0,-1).join(', ') + ' and ' + a.at(-1);
 
 /* ---- shared pieces ---- */
 const strip = evs => evs.map(e => `<button data-flyer="${e.date}" style="--a:${ratio(e)}"><img src="${flyer(e.date,1)}" alt="Flyer: ${esc(e.name)}" loading="lazy" width="${Math.round(760 * ratio(e))}" height="760"><span><b>${esc(e.name)}</b>${long(e.date)}</span></button>`).join('');
-const covers = () => MIX.presents.map(p => `<button data-play="${p.soundcloud}" data-name="${esc(p.title)}"><img src="/img/mixes/${p.cover}.jpg" alt="" loading="lazy" width="1000" height="1000"><span>${icon}<span><b>${esc(p.title)}</b>Mixed by ${esc(p.by)}<br>${length(p.minutes)}</span></span></button>`).join('');
+const covers = () => MIX.presents.map(p => `<button data-play="${p.soundcloud}" data-name="${esc(p.title)}"><img src="/img/mixes/${p.cover}.jpg?v=2" alt="" loading="lazy" width="1000" height="1000"><span>${icon}<span><b>${esc(p.title)}</b>Mixed by ${esc(p.by)}<br>${length(p.minutes)}</span></span></button>`).join('');
 const goodsItem = g => g.beneficiary
-  ? `<figure class="fund"><img src="/img/goods/${g.image}.jpg" alt="${esc(g.name)}" loading="lazy"><figcaption><b>${esc(g.name)}</b>DayFunk People fundraiser<br>Benefits: ${esc(g.beneficiary)}<br>${esc(g.contribution)}</figcaption></figure>`
-  : `<figure class="${g.photo ? 'photo' : g.artwork ? 'artwork' : ''}"><img src="/img/goods/${g.image}.jpg" alt="${g.photo ? esc(g.name) : ''}" loading="lazy"><figcaption>${esc(g.name)}</figcaption></figure>`;
+  ? `<figure class="fund"><img src="/img/goods/${g.image}.jpg?v=2" alt="${esc(g.name)}" loading="lazy"><figcaption><b>${esc(g.name)}</b>DayFunk People fundraiser<br>Benefits: ${esc(g.beneficiary)}<br>${esc(g.contribution)}</figcaption></figure>`
+  : `<figure class="${g.photo ? 'photo' : g.artwork ? 'artwork' : ''}"><img src="/img/goods/${g.image}.jpg?v=2" alt="${g.photo ? esc(g.name) : ''}" loading="lazy"><figcaption>${esc(g.name)}</figcaption></figure>`;
 const length = n => n < 60 ? `${n} min` : `${Math.floor(n/60)} hr${n % 60 ? ` ${n % 60} min` : ''}`;
 const icon = '<i class="pp" aria-hidden="true"></i>';
 const setRow = (m, title, sub) => `<button class="set" data-play="${m.soundcloud}" data-name="${esc(m.title || m.artist + ', ' + long(m.date))}">${icon}<b>${esc(title || m.artist)}</b><span>${sub ? esc(sub) + ', ' : ''}${length(m.minutes)}</span></button>`;
@@ -66,7 +66,7 @@ home() {
     : soon ? `<strong>${full(soon.date)}</strong><p>Free, all ages. Lineup to be announced.</p><div class="acts">${follow}${cal}</div>`
     : `<strong>Date to be announced</strong><p>Follow along for the date and lineup.</p><div class="acts">${follow}</div>`);
   /* The big flyer is only for a party that's coming up. Once it's over it joins the others in the archive. */
-  if (next) $('party').innerHTML = `<picture>${e.wide ? `<source width="1920" height="1080" media="(min-width:761px)" srcset="/img/flyers/${e.date}-wide.jpg">` : ''}<img width="1080" height="${Math.round(1080 / ratio(e))}" src="${flyer(e.date)}" alt="Flyer: ${esc(e.name)}, ${nice}"></picture>
+  if (next) $('party').innerHTML = `<picture>${e.wide ? `<source width="1920" height="1080" media="(min-width:761px)" srcset="/img/flyers/${e.date}-wide.jpg?v=2">` : ''}<img width="1080" height="${Math.round(1080 / ratio(e))}" src="${flyer(e.date)}" alt="Flyer: ${esc(e.name)}, ${nice}"></picture>
     <div class="party-row"><h2 id="party-h">${nice}</h2>
     <p>${hours ? esc(hours) + ' at ' : ''}${esc(e.venue)}${e.popup ? '' : ', 2819 Nicollet Ave'}. Free, all ages.</p>
     <div class="acts">${e.link ? `<a class="btn light" href="${esc(e.link)}" target="_blank" rel="noopener" data-headliner="${esc(e.name)}">Event details</a>` : ''}${cal}</div></div>`;
@@ -90,10 +90,10 @@ home() {
   if (PEOPLE.upcoming) $('ppl-next').innerHTML = `<p class="ppl-now"><b>Happening next: ${esc(PEOPLE.upcoming.title)}.</b> ${esc(PEOPLE.upcoming.text)}</p>`;
   $('strip').innerHTML = strip(past().filter(e => !e.noFlyer)); yearJumps($('strip'));
   const pr = RAFFLE.past.filter(r => ['scarf','disco','2026-02','hat'].includes(r.image));
-  $('raffle-img').innerHTML = pr.map((r,i) => `<img src="/img/raffle/${r.image}.jpg" alt="${prizeName(r)}" loading="lazy" class="${i ? '' : 'on'}">`).join('');
+  $('raffle-img').innerHTML = pr.map((r,i) => `<img src="/img/raffle/${r.image}.jpg?v=2" alt="${prizeName(r)}" loading="lazy" class="${i ? '' : 'on'}">`).join('');
   $('prizes').innerHTML = pr.map((r,i) => `<button data-prize="${i}" class="${i ? '' : 'on'}" aria-pressed="${!i}"><b>${prizeName(r).split(',')[0].replace('Tyree','Tyree LP')}</b><span>${month(r.month)}</span></button>`).join('');
   $('prizes').addEventListener('pointerover', ev => { const b = ev.target.closest('[data-prize]'); if (b && ev.pointerType === 'mouse') prize(+b.dataset.prize); });
-  $('shelf').innerHTML = GOODS.filter(g => g.home).map(g => `<a href="/goods/?type=${encodeURIComponent(g.type)}"><img src="/img/goods/${g.image}.jpg" alt="" loading="lazy"><span>${esc(g.home)}</span></a>`).join(''); // one of each kind; the full collection is on /goods/
+  $('shelf').innerHTML = GOODS.filter(g => g.home).map(g => `<a href="/goods/?type=${encodeURIComponent(g.type)}"><img src="/img/goods/${g.image}.jpg?v=2" alt="" loading="lazy"><span>${esc(g.home)}</span></a>`).join(''); // one of each kind; the full collection is on /goods/
 },
 about() {
   roster();
@@ -125,7 +125,7 @@ mixes() {
     <div><h2>${esc(partyName(e))}</h2><p>${long(d)}</p><div class="set-list">${setsOn(d).map(m => setRow(m)).join('')}</div></div></div>`; }).join('');
   $('covers').innerHTML = covers();
   $('tracks').innerHTML = MIX.presents.map(p => `<details><summary>${esc(p.title)} tracklist</summary>${p.quote ? `<blockquote>“${esc(p.quote)}” <cite>${esc(p.by)}</cite></blockquote>` : ''}<ol>${p.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol></details>`).join('');
-  $('booth').innerHTML = past().filter(e => e.selfie).map((e,i) => `<a${i > 7 ? ' hidden' : ''} href="/artist/?name=${slug(canon(e.guests[0]))}"><img src="/img/selfies/s/${e.date}.jpg" alt="${esc(shotAlt(e))}" loading="lazy" width="800" height="600"><span><b>${esc(list(e.guests))}</b>${long(e.date)}</span></a>`).join('');
+  $('booth').innerHTML = past().filter(e => e.selfie).map((e,i) => `<a${i > 7 ? ' hidden' : ''} href="/artist/?name=${slug(canon(e.guests[0]))}"><img src="/img/selfies/s/${e.date}.jpg?v=2" alt="${esc(shotAlt(e))}" loading="lazy" width="800" height="600"><span><b>${esc(list(e.guests))}</b>${long(e.date)}</span></a>`).join('');
   const more = $('booth-more'), rest = [...document.querySelectorAll('#booth a[hidden]')];
   more.hidden = !rest.length; more.textContent = `Show all ${rest.length + 8} photos`;
   more.onclick = () => { rest.forEach(a => { a.hidden = false; }); more.hidden = true; rest[0].focus({preventScroll:true}); };
@@ -142,16 +142,16 @@ artist() {
   const art = (lead[0] || played[0]), pop = live[0] && !art;
   const selfies = lead.filter(e => e.selfie);
   document.querySelector('.artist').classList.toggle('with-selfie', selfies.length > 0);
-  $('a-art').innerHTML = selfies.length ? selfies.map(e => `<figure class="selfie"><img src="/img/selfies/${e.date}.jpg" alt="${esc(shotAlt(e))}" width="1500" height="${e.square ? 1500 : 1125}"><figcaption>At DayFunk, ${long(e.date)}</figcaption></figure>`).join('') : art ? `<button data-flyer="${art.date}"><img src="${flyer(art.date)}" alt="Flyer: ${esc(art.name)}, ${long(art.date)}"></button>` : pop ? '<img src="/img/mixes/popup.jpg" alt="DayFunk pop-up artwork">' : made[0] ? `<img src="/img/mixes/${made[0].cover}.jpg" alt="">` : '';
+  $('a-art').innerHTML = selfies.length ? selfies.map(e => `<figure class="selfie"><img src="/img/selfies/${e.date}.jpg?v=2" alt="${esc(shotAlt(e))}" width="1500" height="${e.square ? 1500 : 1125}"><figcaption>At DayFunk, ${long(e.date)}</figcaption></figure>`).join('') : art ? `<button data-flyer="${art.date}"><img src="${flyer(art.date)}" alt="Flyer: ${esc(art.name)}, ${long(art.date)}"></button>` : pop ? '<img src="/img/mixes/popup.jpg?v=2" alt="DayFunk pop-up artwork">' : made[0] ? `<img src="/img/mixes/${made[0].cover}.jpg?v=2" alt="">` : '';
   $('a-body').innerHTML = `<h1><em>${esc(n)}</em></h1>${from ? `<p class="lede">${esc(from)}</p>` : ''}${info.bio ? `<p class="bio">${esc(info.bio)}</p><p class="src">${esc(info.source)}</p>` : ''}
     ${live.length ? `<h2>Sets at DayFunk</h2><div class="set-list">${live.map(m => setRow(m, long(m.date))).join('')}</div>` : ''}
     ${[...pres, ...made].length ? `<h2>DayFunk Presents</h2><div class="set-list">${[...pres, ...made].map(p => setRow(p, p.title, 'mixed by ' + p.by)).join('')}</div>` : ''}
     ${played.length ? `<h2>Parties</h2><div class="rows">${played.map(e => `<button data-flyer="${e.date}"><b>${esc(e.name)}</b><span>${long(e.date)}</span></button>`).join('')}</div>` : ''}
-    ${selfies.length && !art.noFlyer ? `<button class="a-flyer" data-flyer="${art.date}"><img src="/img/flyers/s/${art.date}.jpg" alt="Flyer: ${esc(art.name)}, ${long(art.date)}"></button>` : ''}
+    ${selfies.length && !art.noFlyer ? `<button class="a-flyer" data-flyer="${art.date}"><img src="/img/flyers/s/${art.date}.jpg?v=2" alt="Flyer: ${esc(art.name)}, ${long(art.date)}"></button>` : ''}
     <p><a class="more" href="/mixes/">All DJs &amp; Mixes</a></p>`;
 },
 free() {
-  $('prize-wall').innerHTML = RAFFLE.past.map(r => { const e = EVENTS.find(x => !x.popup && x.date.startsWith(r.month)); return `<figure><img src="/img/raffle/${r.image}.jpg" alt="" loading="lazy"><figcaption><b>${prizeName(r)}</b>${e ? `<button class="link" data-flyer="${e.date}">${month(r.month)}, ${esc(e.name)}</button>` : month(r.month)}</figcaption></figure>`; }).join('');
+  $('prize-wall').innerHTML = RAFFLE.past.map(r => { const e = EVENTS.find(x => !x.popup && x.date.startsWith(r.month)); return `<figure><img src="/img/raffle/${r.image}.jpg?v=2" alt="" loading="lazy"><figcaption><b>${prizeName(r)}</b>${e ? `<button class="link" data-flyer="${e.date}">${month(r.month)}, ${esc(e.name)}</button>` : month(r.month)}</figcaption></figure>`; }).join('');
 },
 people() {
   $('ways').innerHTML = ways(false);

@@ -12,12 +12,12 @@ const mail = svg('<g fill="none" stroke="currentColor" stroke-width="2.2" stroke
 const social = SOCIAL.map(([n,u,i]) => `<a class="${n.toLowerCase()}" href="${u}" target="_blank" rel="noopener" aria-label="DayFunk on ${n}">${i}</a>`).join('');
 document.body.insertAdjacentHTML('afterbegin', `
 <a class="skip" href="#main">Skip to content</a>
-<header class="head"><a class="logo" href="/"><img src="/img/art/sunshine.png" alt="" width="320" height="320"><span>DAYFUNK</span></a>
+<header class="head"><a class="logo" href="/"><img src="/img/art/sunshine.png?v=2" alt="" width="320" height="320"><span>DAYFUNK</span></a>
   <div class="icons">${social}<a href="${EMAIL}" target="_blank" rel="noopener" aria-label="Get DayFunk emails">${mail}</a></div>
   <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">${nav}</nav></header>`);
 document.addEventListener('DOMContentLoaded', () => document.querySelector('main').insertAdjacentHTML('afterend', `
-<footer><div class="bed"><p>In bed by 9:30.</p><img src="/img/art/sun-No_Beams.png" alt="" width="480" height="480"></div>
+<footer><div class="bed"><p>In bed by 9:30.</p><img src="/img/art/sun-No_Beams.png?v=2" alt="" width="480" height="480"></div>
   <div class="foot"><p>Eat Street Crossing<br>2819 Nicollet Ave, Minneapolis<br><a href="https://maps.google.com/?q=2819+Nicollet+Ave+Minneapolis+MN+55408" target="_blank" rel="noopener">Directions</a></p>
   <p><a href="https://www.instagram.com/itsallhappeningrightnow" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/profile.php?id=61550852684909" target="_blank" rel="noopener">Facebook</a><br><a href="https://soundcloud.com/user-467880110" target="_blank" rel="noopener">SoundCloud</a><br><a href="${EMAIL}" target="_blank" rel="noopener">Get our emails</a></p>
   <nav aria-label="Footer">${nav}</nav></div></footer>
