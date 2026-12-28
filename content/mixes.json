@@ -1,6 +1,24 @@
 {
   "live": [
     {
+      "artist": "Nick Gunz",
+      "date": "2026-11-22",
+      "soundcloud": 2465454342,
+      "minutes": 62
+    },
+    {
+      "artist": "Bad Brass",
+      "date": "2026-11-22",
+      "soundcloud": 2465454351,
+      "minutes": 59
+    },
+    {
+      "artist": "Lenny Alfonzo",
+      "date": "2026-11-22",
+      "soundcloud": 2465454345,
+      "minutes": 58
+    },
+    {
       "artist": "Lego",
       "date": "2026-10-25",
       "soundcloud": 2429400333,
