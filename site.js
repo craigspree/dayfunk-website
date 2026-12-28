@@ -69,8 +69,9 @@ home() {
   if (next) $('party').innerHTML = `<picture>${e.wide ? `<source width="1920" height="1080" media="(min-width:761px)" srcset="/img/flyers/${e.date}-wide.jpg">` : ''}<img width="1080" height="${Math.round(1080 / ratio(e))}" src="${flyer(e.date)}" alt="Flyer: ${esc(e.name)}, ${nice}"></picture>
     <div class="party-row"><h2 id="party-h">${nice}</h2>
     <p>${hours ? esc(hours) + ' at ' : ''}${esc(e.venue)}${e.popup ? '' : ', 2819 Nicollet Ave'}. Free, all ages.</p>
-    <div class="acts">${e.link ? `<a class="btn light" href="${esc(e.link)}" target="_blank" rel="noopener">Event details</a>` : ''}${cal}</div></div>`;
+    <div class="acts">${e.link ? `<a class="btn light" href="${esc(e.link)}" target="_blank" rel="noopener" data-headliner="${esc(e.name)}">Event details</a>` : ''}${cal}</div></div>`;
   else $('party').remove();
+  if (next && !next.popup) googleEvent(next);
 
   const dates = [...new Set(MIX.live.map(m => m.date))].filter(d => eventOn(d) && d < today()).slice(0, 4);
   const pick = d => {
@@ -132,8 +133,9 @@ mixes() {
 },
 artist() {
   const s = new URLSearchParams(location.search).get('name') || '', n = everyone.find(x => slug(x) === s);
-  if (!n) { $('a-body').innerHTML = '<h1>We couldn’t find that artist.</h1><p class="lede"><a href="/mixes/">See the DJs</a></p>'; return; }
+  if (!n) { document.querySelector('meta[name=robots]').content = 'noindex'; $('a-body').innerHTML = '<h1>We couldn’t find that artist.</h1><p class="lede"><a href="/mixes/">See the DJs</a></p>'; return; }
   document.title = `${n} at DayFunk`;
+  document.head.insertAdjacentHTML('beforeend', `<link rel="canonical" href="https://dayfunk.com/artist/?name=${s}">`);
   const info = ARTISTS.find(a => a.name === n) || {}, played = [...EVENTS].reverse().filter(e => [...e.guests, ...e.support].some(x => same(x,n)));
   const lead = played.filter(e => e.guests.some(x => same(x,n))), live = MIX.live.filter(m => same(m.artist,n)), pres = MIX.presents.filter(p => same(p.artist,n)), made = MIX.presents.filter(p => same(p.by,n));
   const from = info.from || (lead.find(e => e.from && e.guests.length === 1) || {}).from;
@@ -165,6 +167,17 @@ goods() {
 }};
 
 function prize(i) { [...$('raffle-img').children].forEach((x,n) => x.classList.toggle('on', n === i)); [...$('prizes').children].forEach((x,n) => { x.classList.toggle('on', n === i); x.setAttribute('aria-pressed', n === i); }); }
+/* Tells Google about the next monthly party. Built from events.json, so there is nothing to keep in step by hand. */
+function googleEvent(e) {
+  const off = new Intl.DateTimeFormat('en-US', {timeZone:'America/Chicago', timeZoneName:'longOffset'}).formatToParts(new Date(e.date + 'T18:00:00Z')).find(p => p.type === 'timeZoneName').value.replace('GMT','');
+  const x = document.createElement('script'); x.type = 'application/ld+json';
+  x.textContent = JSON.stringify({'@context':'https://schema.org', '@type':'MusicEvent', name:`DayFunk featuring ${e.name}`, description:`Free daytime house music party at ${e.venue} in Minneapolis with ${list([...e.guests, ...e.support])}. All ages, no cover.`,
+    image:`https://dayfunk.com${flyer(e.date)}`, url:e.link || 'https://dayfunk.com/', startDate:`${e.date}T14:00:00${off}`, endDate:`${e.date}T20:00:00${off}`, eventStatus:'https://schema.org/EventScheduled', eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode', isAccessibleForFree:true,
+    location:{'@type':'Place', name:e.venue, address:{'@type':'PostalAddress', ...(e.venue === 'Eat Street Crossing' ? {streetAddress:'2819 Nicollet Ave', postalCode:'55408'} : {}), addressLocality:'Minneapolis', addressRegion:'MN', addressCountry:'US'}},
+    performer:[...e.guests, ...e.support].map(name => ({'@type':'Person', name})), organizer:{'@type':'Organization', name:'DayFunk', url:'https://dayfunk.com'},
+    offers:{'@type':'Offer', price:'0', priceCurrency:'USD', availability:'https://schema.org/InStock', url:e.link || 'https://dayfunk.com/'}});
+  document.head.append(x);
+}
 function yearJumps(el) {
   const years = [...new Set([...el.children].map(b => b.dataset.flyer.slice(0,4)))], first = y => el.querySelector(`[data-flyer^="${y}"]`);
   $('years').innerHTML = years.map(y => `<button data-year="${y}">${y}</button>`).join('');

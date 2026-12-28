@@ -31,27 +31,26 @@ If Nick says "undo that" or "the site is broken", revert the commit that caused 
 
 ## Where things are
 
-Everything is in `index.html`: content, styles and scripts. Images sit beside it.
-
-Sections in order: hero, Upcoming (the event card), "Daytime House. All Are Welcome.", Listen Back (SoundCloud), Camp DayFunk, footer.
+- `content/*.json`: everything that changes month to month (parties, sets, artists, raffle prizes, DayFunk People, goods). `content/HOW-TO-UPDATE.md` says which file to change for what. Start there.
+- `index.html`, `about/`, `flyers/`, `mixes/`, `free/`, `people/`, `goods/`, `artist/`: the pages. `404.html` is the not-found page.
+- `shell.js`: header, footer, flyer viewer and analytics clicks, shared by every page.
+- `site.js`: reads the lists and draws each page. `site.css`: all the styles.
+- `img/`: flyers, selfies, photos and goods.
 
 ## Updating the monthly event
 
-The event appears in two places in `index.html`, and both must match.
+Change the party in `content/events.json` and add its flyer. The homepage, calendar link, flyer archive, artist pages and the event details Google reads all come from that one entry.
 
-1. The `MusicEvent` block near the top (`application/ld+json`), which Google reads: `name`, `description`, `url`, `startDate`, `endDate`, `performer`, and `url` and `validFrom` inside `offers`.
-2. The event card (`class="event-card"`): the link, `aria-label`, month, day, headliner, the two `event-meta` lines, and the support acts.
+You need from Nick: headliner, their label and city, date, support acts, flyer, and the Facebook event link. Usual show: a Sunday, 2 to 8pm, Eat Street Crossing, all ages, free. Confirm the time if Nick did not give one. The site assumes 2 to 8pm for monthly parties. If only the date is confirmed, use `"tba": true`.
 
-You need from Nick: headliner, their label and city, date, support acts, and the Facebook event link. Usual show: a Sunday, 2 to 8pm, Eat Street Crossing, all ages, free. Confirm the time if Nick did not give one.
-
-Minneapolis time is `-05:00` during daylight saving time and `-06:00` otherwise. Check that the weekday matches the date.
+Check that the weekday matches the date.
 
 ## Before you show it
 
-- The old headliner, date and Facebook link are gone everywhere, unless Nick wants them kept.
-- The `ld+json` blocks are still valid JSON.
+- Every file in `content/` is still valid JSON, and artist names are spelled the same everywhere.
+- The homepage shows the right next party, and the pages you changed have no errors.
 - The page works at phone width (390px) and on desktop.
-- New images are JPG or PNG, resized for the web (under about 300 KB), with alt text.
+- New images are JPG or PNG, resized for the web (under about 300 KB), with alt text. Remove location data from photos.
 
 ## Ask Craig first
 

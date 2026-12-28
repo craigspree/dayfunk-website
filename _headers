@@ -28,31 +28,34 @@
 /*.woff
   Cache-Control: public, max-age=31536000, immutable
 
-# ── Images: cache for 1 week, revalidate after ────────────────────────────
+# ── Images: cache for 1 day (a flyer or photo can be replaced under the same name) ────────────────────────────
 /*.png
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Cache-Control: public, max-age=86400
 
 /*.jpg
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Cache-Control: public, max-age=86400
 
 /*.jpeg
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Cache-Control: public, max-age=86400
 
 /*.webp
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Cache-Control: public, max-age=86400
 
 /*.ico
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Cache-Control: public, max-age=86400
 
 /*.svg
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Cache-Control: public, max-age=86400
 
-# ── CSS / JS: cache for 1 week ─────────────────────────────────────────────
+# ── CSS / JS / lists: always check for a new version ─────────────────────────────────────────────
 /*.css
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
+
+/content/*
+  Cache-Control: public, max-age=0, must-revalidate
 
 /*.js
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
 
 # ── Sitemap and robots: short cache ────────────────────────────────────────
 /sitemap.xml

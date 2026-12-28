@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google Analytics: only counts visits to dayfunk.com, not previews -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JGEGNLJ2BE"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+if (location.hostname === 'dayfunk.com') gtag('config', 'G-JGEGNLJ2BE');
+</script>
 <title>DayFunk artist</title>
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <meta name="description" content="Artist profile, sets and flyers from DayFunk.">
 <link rel="icon" href="/img/art/sun-No_Beams.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">

@@ -24,4 +24,15 @@ document.addEventListener('DOMContentLoaded', () => document.querySelector('main
 <dialog id="viewer" aria-labelledby="v-name"><div class="v-art"><img id="v-img" alt=""></div><div class="v-text">
   <button class="v-close" id="v-close">Close</button><p id="v-date"></p><h2 id="v-name"></h2><p id="v-support"></p><p id="v-note"></p><div id="v-sets"></div><p id="v-prize"></p>
   <div class="v-nav"><button id="v-prev">Earlier</button><button id="v-next">Later</button></div></div></dialog>`));
+/* What people tap, for Google Analytics. Same event names as the previous site. */
+document.addEventListener('click', ev => {
+  if (!window.gtag) return;
+  const a = ev.target.closest('a[href]'), play = ev.target.closest('[data-play]');
+  if (play) return gtag('event', 'soundcloud_play', {set: play.dataset.name});
+  if (!a) return;
+  if (a.dataset.headliner) return gtag('event', 'facebook_event_click', {headliner: a.dataset.headliner});
+  const p = SOCIAL.find(([,u]) => a.href === u);
+  if (p) gtag('event', 'social_click', {platform: p[0].toLowerCase(), location: a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : 'page'});
+  else if (a.href === EMAIL) gtag('event', 'email_signup_click');
+}, true);
 }

@@ -3,12 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google Analytics: only counts visits to dayfunk.com, not previews -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JGEGNLJ2BE"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+if (location.hostname === 'dayfunk.com') gtag('config', 'G-JGEGNLJ2BE');
+</script>
 <title>DayFunk: daytime house music in Minneapolis</title>
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dayfunk.com/">
 <meta name="description" content="DayFunk is a free, all-ages daytime house music party in Minneapolis, one Sunday a month.">
 <link rel="icon" href="/img/art/sun-No_Beams.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://dayfunk.com/">
 <meta property="og:site_name" content="DayFunk">
 <meta property="og:title" content="DayFunk: daytime house music in Minneapolis">
 <meta property="og:description" content="DayFunk is a free, all-ages daytime house music party in Minneapolis, one Sunday a month.">
@@ -21,6 +31,33 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,700;0,800;1,800&display=block" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "MusicGroup",
+ "name": "DayFunk",
+ "url": "https://dayfunk.com",
+ "description": "Free daytime House Music party one Sunday a month in Minneapolis at Eat Street Crossing.",
+ "genre": "House Music",
+ "location": {
+  "@type": "Place",
+  "name": "Eat Street Crossing",
+  "address": {
+   "@type": "PostalAddress",
+   "streetAddress": "2819 Nicollet Ave",
+   "addressLocality": "Minneapolis",
+   "addressRegion": "MN",
+   "postalCode": "55408",
+   "addressCountry": "US"
+  }
+ },
+ "sameAs": [
+  "https://www.facebook.com/profile.php?id=61550852684909",
+  "https://www.instagram.com/itsallhappeningrightnow",
+  "https://soundcloud.com/user-467880110"
+ ]
+}
+</script>
 </head>
 <body>
 <script src="/shell.js"></script>
