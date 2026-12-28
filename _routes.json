@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/", "/about/", "/flyers/", "/mixes/", "/free/", "/people/", "/goods/", "/artist/", "/sitemap.xml"],
+  "exclude": []
+}

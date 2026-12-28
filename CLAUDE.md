@@ -34,7 +34,9 @@ If Nick says "undo that" or "the site is broken", revert the commit that caused 
 - `content/*.json`: everything that changes month to month (parties, sets, artists, raffle prizes, DayFunk People, goods). `content/HOW-TO-UPDATE.md` says which file to change for what. Start there.
 - `index.html`, `about/`, `flyers/`, `mixes/`, `free/`, `people/`, `goods/`, `artist/`: the pages. `404.html` is the not-found page.
 - `shell.js`: header, footer, flyer viewer and analytics clicks, shared by every page.
-- `site.js`: reads the lists and draws each page. `site.css`: all the styles.
+- `render.js`: turns the lists into the HTML for each page. Change what a page shows here. It must not touch `document` or `window`.
+- `site.js`: makes the pages work (tabs, filters, player, flyer viewer). `site.css`: all the styles.
+- `functions/_middleware.js`: uses `render.js` to fill in each page on Cloudflare, so search engines and AI tools can read it, and adds new artists to the sitemap. If it fails, the browser fills in the page instead. `_routes.json` lists the pages it runs on: add any new page there and to `sitemap.xml`.
 - `img/`: flyers, selfies, photos and goods.
 
 ## Updating the monthly event
