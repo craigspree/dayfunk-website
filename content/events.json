@@ -690,6 +690,18 @@
  },
  {
   "date": "2027-01-24",
-  "tba": true
+  "name": "Kevin Knapp",
+  "from": "Crosstown Rebels, Plump Records, Oakland",
+  "support": [
+   "South of Canada",
+   "Smileys",
+   "Solar Friction"
+  ],
+  "link": "https://www.facebook.com/events/1144043885299009",
+  "wide": true,
+  "venue": "Eat Street Crossing",
+  "guests": [
+   "Kevin Knapp"
+  ]
  }
 ]
