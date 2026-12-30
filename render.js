@@ -153,14 +153,14 @@ artist(q) {
   const from = info.from || (lead.find(e => e.from && e.guests.length === 1) || {}).from;
   const art = (lead[0] || played[0]), pop = live[0] && !art;
   const selfies = lead.filter(e => e.selfie);
-  const picture = selfies.length ? selfies.map(e => `<figure class="selfie"><img src="/img/selfies/${e.date}.jpg" alt="${esc(shotAlt(e))}" width="1500" height="${e.square ? 1500 : 1125}"><figcaption>At DayFunk, ${long(e.date)}</figcaption></figure>`).join('') : art ? `<button data-flyer="${art.date}"><img src="${flyer(art.date)}" alt="Flyer: ${esc(art.name)}, ${long(art.date)}"></button>` : pop ? '<img src="/img/mixes/popup.jpg" alt="DayFunk pop-up artwork">' : made[0] ? `<img src="/img/mixes/${made[0].cover}.jpg" alt="">` : '';
+  const picture = selfies.length ? selfies.map(e => `<figure class="selfie"><img src="/img/selfies/${e.date}.jpg" alt="${esc(shotAlt(e))}" width="1500" height="${e.square ? 1500 : 1125}"><figcaption>At DayFunk, ${long(e.date)}</figcaption></figure>`).join('') : art && art.noFlyer ? `<figure class="selfie"><img src="${flyer(art.date)}" alt="${esc(shotAlt(art))}" width="1500" height="${art.square ? 1500 : 1125}"><figcaption>${esc(shotAlt(art))}, ${long(art.date)}</figcaption></figure>` : art ? `<button data-flyer="${art.date}"><img src="${flyer(art.date)}" alt="Flyer: ${esc(art.name)}, ${long(art.date)}"></button>` : pop ? '<img src="/img/mixes/popup.jpg" alt="DayFunk pop-up artwork">' : made[0] ? `<img src="/img/mixes/${made[0].cover}.jpg" alt="">` : '';
   const body = `<h1><em>${esc(n)}</em></h1>${from ? `<p class="lede">${esc(from)}</p>` : ''}${info.bio ? `<p class="bio">${esc(info.bio)}</p><p class="src">${esc(info.source)}</p>` : ''}
     ${live.length ? `<h2>Sets at DayFunk</h2><div class="set-list">${live.map(m => setRow(m, long(m.date))).join('')}</div>` : ''}
     ${[...pres, ...made].length ? `<h2>DayFunk Presents</h2><div class="set-list">${[...pres, ...made].map(p => setRow(p, p.title, 'mixed by ' + p.by)).join('')}</div>` : ''}
     ${played.length ? `<h2>Parties</h2><div class="rows">${played.map(e => `<button data-flyer="${e.date}"><b>${esc(e.name)}</b><span>${long(e.date)}</span></button>`).join('')}</div>` : ''}
     ${selfies.length && !art.noFlyer ? `<button class="a-flyer" data-flyer="${art.date}"><img src="/img/flyers/s/${art.date}.jpg" alt="Flyer: ${esc(art.name)}, ${long(art.date)}"></button>` : ''}
     <p><a class="more" href="/mixes/">All DJs &amp; Mixes</a></p>`;
-  return {html: {'a-art': picture, 'a-body': body}, selfie: selfies.length > 0, title: `${n} at DayFunk`, url: `https://dayfunk.com/artist/?name=${s}`, about: info.bio || `${n}: artist profile, sets and flyers from DayFunk.`};
+  return {html: {'a-art': picture, 'a-body': body}, selfie: selfies.length > 0 || !!(art && art.noFlyer), title: `${n} at DayFunk`, url: `https://dayfunk.com/artist/?name=${s}`, about: info.bio || `${n}: artist profile, sets and flyers from DayFunk.`};
 },
 free() {
   return {html: {'prize-wall': RAFFLE.past.map(r => { const e = EVENTS.find(x => !x.popup && x.date.startsWith(r.month)); return `<figure><img src="/img/raffle/${r.image}.jpg" alt="" loading="lazy"><figcaption><b>${prizeName(r)}</b>${e ? `<button class="link" data-flyer="${e.date}">${month(r.month)}, ${esc(e.name)}</button>` : month(r.month)}</figcaption></figure>`; }).join('')}};
